@@ -1,7 +1,7 @@
 /* Funciones profesionales: eliminar de a una, ficha del proyecto, ocupación, captura */
 const $=id=>document.getElementById(id);
 let delMode=false,hov=null;
-const NOM={alumno:'Alumno',profesor:'Profesor',persona:'Persona',limpieza:'Limpieza'},COL={alumno:'#2d6cdf',profesor:'#eeeeee',persona:'#d9822b',limpieza:'#2fa24f'};
+const NOM={alumno:'Alumno',profesor:'Profesor',persona:'Persona',limpieza:'Limpieza',deportista:'Deportista'},COL={alumno:'#2d6cdf',profesor:'#eeeeee',persona:'#d9822b',limpieza:'#2fa24f',deportista:'#d62f2f'};
 
 /* aviso breve */
 const toast=(()=>{const t=document.createElement('div');t.id='toast';document.body.appendChild(t);let h;return m=>{t.textContent=m;t.classList.add('show');clearTimeout(h);h=setTimeout(()=>t.classList.remove('show'),1600)}})();
@@ -47,7 +47,7 @@ pro.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)
  pro.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));pro.querySelectorAll('.pp').forEach(x=>x.hidden=x.id!==b.dataset.p)};
 $('shot').onclick=()=>{const url=typeof window.captureFrame==='function'?window.captureFrame():(renderer.render(scene,camera),cv.toDataURL('image/png'));const a=document.createElement('a');a.download='pabellon-senati-futurista.png';a.href=url;a.click();toast('Imagen guardada')};
 
-function updStats(){const n={alumno:0,profesor:0,persona:0,limpieza:0},fl=[0,0];let sit=0;
+function updStats(){const n={alumno:0,profesor:0,persona:0,limpieza:0,deportista:0},fl=[0,0];let sit=0;
  people.forEach(p=>{n[p.userData.type]++;fl[p.parent===g[1]?1:0]++;if(p.userData.seated&&p.userData.type==='alumno')sit++});
  const tot=people.length||1,bar=(l,v,c)=>`<div class="bar"><span>${l}</span><i style="--w:${v/tot*100}%;--c:${c}"></i><b>${v}</b></div>`,pc=Math.round(sit/cap*100);
  $('pb').innerHTML=`<div class="kpi"><strong>${pc}%</strong><small>ocupación de puestos<br>${sit} de ${cap} sentados</small></div>`+

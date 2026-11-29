@@ -96,7 +96,7 @@
  window.animate=function(dt){
   baseAnimate(dt);                                       /* caminantes de pasillo y campo, como antes */
   const ws=new Set(walkers.map(w=>w.p));
-  for(let i=0;i<people.length;i++){const p=people[i];if(!p.parent||ws.has(p))continue;
+  for(let i=0;i<people.length;i++){const p=people[i];if(!p.parent||ws.has(p)||p.userData.agente)continue;
    try{step(p,dt)}catch(e){p.userData.ai=p.userData.ai||{};p.userData.seated=true;console.error('[npc.js]',e)}}   /* ante un error, ese NPC queda quieto; el resto sigue */
  };
 })();

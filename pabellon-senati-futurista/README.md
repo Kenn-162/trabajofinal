@@ -87,11 +87,12 @@ La metodología completa para repetir este upgrade en cualquier escena three.js 
 
 
 ## Últimos cambios
+- **Rutinas de las personas (`js/05d-rutinas.js`):** 16 aulas repiten el ciclo llegada → clase → break → clase → almuerzo → salida → llegada. Los alumnos entran por ENTRADA y salen por SALIDA; el profesor dicta clase y va al comedor. Los grupos van desfasados. En la cancha se juega un partido con balón. La barra superior permite pausar o acelerar (x1, x3, x8).
 - **Esquinas de las veredas unidas.**
 - **Rendimiento (`js/09-rendimiento.js`):** se unen las piezas fijas y las partes de cada persona, y no se dibujan las personas lejanas. La calidad inicial es Media y baja sola a Baja si va lento (si eliges un nivel a mano, se respeta).
 - **Pabellón girado 180°** (laboratorios, baños, depósito y vanos cambian de lado). Solo quedan **dos escaleras**, en los extremos y del lado de Gráficas; se quitaron las tres interiores y sus vanos tienen rejas. Esto reemplaza lo que más abajo se dice de las escaleras anteriores.
 - **Escaleras** orientadas todas igual (pie del lado de Gráficas), rejas de seguridad en el 1.er piso (extremos, lado estadio) y retiro de los carteles de la pista.
-- **Veredas** junto a las pistas, con estudiantes caminando (`js/04h-veredas.js`).
+- **Veredas** junto a las pistas (`js/04h-veredas.js`).
 - **Puertas** de las aulas y del ingreso que se abren y cierran con **F**, con un clic o tocándolas (`js/05c-puertas.js`).
 - **Puerta de ENTRADA de tamaño normal** y segundo portón de carros y motos a su lado; guardias animados (`js/05b-guardias.js`).
 - **Extintores colgados en la pared y tachos de reciclaje rediseñados** (`js/04g-equipos.js`); señales y flechas del pasillo corregidas.
