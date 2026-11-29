@@ -48,7 +48,7 @@ function populate(){clearAll();
   r.seats.filter(()=>Math.random()<(r.lab?.45:.5)).forEach(st=>put(r.f,'alumno',r.X(st.u),r.Z(st.v),fy,true))}
  const types=['alumno','persona','profesor','alumno'];
  for(const f of[0,1]){for(let k=0;k<6;k++){const p=put(f,types[k%4],0,0,0,false);walkers.push({p,z:(Math.random()-.5)*1.3,a:2+Math.random()*10,b:40+Math.random()*24,x:10+Math.random()*30,v:(.8+Math.random()*.5)*(Math.random()<.5?1:-1),t:Math.random()*6})}
-  const c=put(f,'limpieza',0,0,0,false);walkers.push({p:c,z:.5,a:3,b:63,x:20,v:.6,t:0});put(f,'limpieza',50,3.5,Math.PI,false)}
+  const c=put(f,'limpieza',0,0,0,false);walkers.push({p:c,z:.5,a:3,b:63,x:20,v:.6,t:0});put(f,'limpieza',L-50,-3.5,0,false)}
  for(let k=0;k<5;k++)put(0,types[k%4],4+k*13,9.6+Math.random()*1.3,Math.random()*6,false);   /* frente a la fachada sur del pabellón */
  if(window.__pabellonCampus)window.__pabellonCampus.forEach(([x,z,t,ry,st])=>{const q=putW(0,t,x,z,ry,st);if(q&&typeof groundH==='function')q.position.y+=groundH(x,z)})   /* comedor y plaza están a 1.20 m */
  /* cancha de fútbol: equipo azul vs blanco + referí */

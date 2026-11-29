@@ -51,7 +51,7 @@
     return t}
 
   for(const f of[0,1]){
-    for(const x of[8,25,40,58]){const e=extintor();e.position.set(x,0,CW-.062);e.rotation.y=Math.PI;g[f].add(e)}
-    TIPOS.forEach((_,i)=>{const t=tacho(i);t.position.set(17.46+i*.42,.012,CW-.24);t.rotation.y=Math.PI;g[f].add(t)});
+    for(const x of[8,25,40,58]){const e=extintor();e.position.set(x,0,CW-.062);e.rotation.y=Math.PI;girado[f].add(e)}
+    TIPOS.forEach((_,i)=>{const t=tacho(i);t.position.set(17.46+i*.42,.012,CW-.24);t.rotation.y=Math.PI;girado[f].add(t)});
   }
 }

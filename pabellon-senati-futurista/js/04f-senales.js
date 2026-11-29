@@ -48,9 +48,8 @@
 
   const IZQ=Math.PI,DER=0,FRENTE=-Math.PI/2;
   for(const f of[0,1]){
-    const P_=g[f];
-    /* salidas del piso (x): en el 1.º, los extremos del pasillo; en el 2.º, además las tres escaleras */
-    const exits=f===0?[0,L]:[0,12.5,29.5,47.3,L];
+    const P_=girado[f];                     /* señales del pasillo: coordenadas previas al giro del pabellón */
+    const exits=[0,L];                       /* salidas: los dos extremos (en el 2.º piso, sus escaleras) */
     const cercana=x=>exits.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
 
     /* 1 · letreros colgantes a lo largo del pasillo */
@@ -76,10 +75,6 @@
     for(const x of[9.8,63.2])muro(nofumar,.34,.425,x,1.55,-1);
     for(const x of[1.5,42]){muro(alarma,.32,.4,x,1.95,1);cubo(P_,rojo,.2,.2,.07,x,1.35,CW-.095);
       pon(P_,pulsador,.17,.17,x,1.35,CW-.132,Math.PI)}
-    /* escaleras de evacuación (2.º piso) */
-    if(f===1)for(const [x,lado] of [[12.5,1],[29.5,1],[47.3,-1]])
-      {pon(P_,salida(FRENTE,'ESCALERA'),1.15,.43,x,2.38,lado*(CW-.13),lado>0?Math.PI:0);
-       cubo(P_,carcasa,1.19,.47,.03,x,2.38,lado*(CW-.108));for(const d of[-.46,.46])cubo(P_,varilla,.02,.24,.02,x+d,2.72,lado*(CW-.108))}
     /* 4 · luces de emergencia y detectores de humo */
     for(let x=5;x<L;x+=10){
       cubo(P_,carcasa,.42,.16,.09,x+3.2,2.56,-CW+.11);for(const d of[-.12,.12])cubo(P_,foco,.1,.09,.02,x+3.2+d,2.56,-CW+.165);
@@ -92,7 +87,7 @@
     for(let x=3;x<L-1;x+=4){if(cortes.some(q=>Math.abs(q-x)<2))continue;
       const m=pon(P_,piso,1.1,.55,x,.022,0,0);m.rotation.set(-Math.PI/2,0,cercana(x)>x?0:Math.PI);m.material.color.setHex(0xffffff);m.material.transparent=true;m.material.depthWrite=false}
     /* 6 · dentro de cada aula: salida sobre la puerta, zona segura, luz de emergencia y detector */
-    for(const r of rooms.filter(r=>r.f===f)){
+    for(const r of rooms.filter(r=>r.f===f)){const P_=g[f];               /* las aulas ya usan su posición girada */
       const z=r.s*(CW+.072),ry=r.s>0?0:Math.PI;
       pon(P_,salida(r.s*Math.sign(r.X(1)-r.X(0))>0?DER:IZQ),.8,.3,r.X(.85),2.4,z,ry);
       pon(P_,zonaSegura,.4,.5,r.X(1.85),1.65,z,ry);

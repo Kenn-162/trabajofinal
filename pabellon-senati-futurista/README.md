@@ -87,6 +87,7 @@ La metodología completa para repetir este upgrade en cualquier escena three.js 
 
 
 ## Últimos cambios
+- **Pabellón girado 180°** (laboratorios, baños, depósito y vanos cambian de lado). Solo quedan **dos escaleras**, en los extremos y del lado de Gráficas; se quitaron las tres interiores y sus vanos tienen rejas. Esto reemplaza lo que más abajo se dice de las escaleras anteriores.
 - **Escaleras** orientadas todas igual (pie del lado de Gráficas), rejas de seguridad en el 1.er piso (extremos, lado estadio) y retiro de los carteles de la pista.
 - **Veredas** junto a las pistas, con estudiantes caminando (`js/04h-veredas.js`).
 - **Puertas** de las aulas y del ingreso que se abren y cierran con **F**, con un clic o tocándolas (`js/05c-puertas.js`).

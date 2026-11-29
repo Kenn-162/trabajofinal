@@ -49,19 +49,8 @@ const zones=[];
 function rail(f,x0,x1,z){R(f,'blue',x0,x1,.95,1.03,z-.03,z+.03);R(f,'blue',x0,x1,.5,.56,z-.03,z+.03);R(f,'blue',x0,x1,.1,.16,z-.03,z+.03);for(let x=x0;x<=x1+.01;x+=1.5)R(f,'blue',x-.04,x+.04,0,1.03,z-.04,z+.04);col(f,x0,x1,z-.05,z+.05)}
 function flight(xa,xb,s,zb){for(let k=0;k<15;k++){const t=-3+(k+1)*.2,z0=s*(zb-k*.36),z1=s*(zb-(k+1)*.36);R(1,'stair',xa,xb,t-.05,t,z0,z1);for(const x of[xa+.02,xb-.02]){R(1,'blue',x-.03,x+.03,t-.4,t,z0,z1);R(1,'blue',x-.025,x+.025,t,t+.95,z0,z0-s*.05);R(1,'blue',x-.025,x+.025,t+.9,t+.95,z0,z1)}}}
 function stairs(gx,s){flight(gx+.08,gx+2.92,s,D);zones.push([gx+.3,gx+2.7,s,D]);col(0,gx+2.95,gx+3.05,s*CW,s*D);col(1,gx+2.95,gx+3.05,s*CW,s*D)}
-/* escalera del bloque x 45…48: al otro lado están los baños, así que se queda en el lado norte. Su pie arranca junto al
-   pasillo (lado Gráficas), sube alejándose y arriba un pasillo corto regresa al corredor del 2.º piso. */
-const ST45={x0:45,xm:46.6,x1:48,zPie:-2.2,zCima:-6.9};
-function stair45(){const{x0,xm,x1,zPie,zCima}=ST45,n=15,paso=(zPie-zCima)/n;
- for(let k=0;k<n;k++){const t=-3+(k+1)*.2,za=zPie-k*paso,zb=za-paso;R(1,'stair',x0+.08,xm-.06,t-.05,t,za,zb);
-  for(const x of[x0+.1,xm-.08]){R(1,'blue',x-.03,x+.03,t-.4,t,za,zb);R(1,'blue',x-.025,x+.025,t,t+.95,za,za-.05);R(1,'blue',x-.025,x+.025,t+.9,t+.95,za,zb)}}
- R(1,'slab',x0,xm,-.15,0,-D,zCima);R(1,'floorC',x0,xm,0,.012,-D,zCima);       /* descanso superior */
- R(1,'slab',xm,x1,-.15,0,-D,-CW);R(1,'floorC',xm,x1,0,.012,-D,-CW);            /* pasillo de regreso */
- rail(1,x0,x1,-D);rail(1,x0,xm,-CW);
- for(const y of[.95,.5])R(1,'blue',xm-.03,xm+.03,y,y+.07,zCima,-CW);for(let z=-CW;z>zCima;z-=.8)R(1,'blue',xm-.035,xm+.035,0,1.02,z-.035,z+.035);
- col(1,xm-.05,xm+.05,zCima,-CW);col(0,xm-.05,xm+.05,-D,-CW);col(0,x0,xm,-D-.05,-D+.05);
- zones.push([x0+.1,xm-.04,0,zPie,zCima])}
-function gaps2(){stairs(11,1);stairs(28,1);stair45();rail(1,14,17,CW);rail(1,11,17,-CW);rail(1,28,34,-CW);rail(1,31,34,CW)}
+/* sin escaleras interiores: los vanos del 2.º piso quedan cerrados con rejas */
+function gaps2(){for(const s of[-1,1]){rail(1,11,17,s*CW);rail(1,28,34,s*CW)}rail(1,45,48,-CW)}
 function endStairs(e){const s=1,xa=e?L:-2.4,xb=e?L+2.4:0,fx=e?xb:xa,zb=CW+5.4;
  R(1,'slab',xa,xb,-.15,0,-CW,CW);R(1,'floorC',xa,xb,0,.012,-CW,CW);flight(xa+.06,xb-.06,s,zb);
  R(1,'blue',fx-.04,fx+.04,.95,1.03,-CW,CW);R(1,'blue',fx-.04,fx+.04,.5,.56,-CW,CW);col(1,fx-.1,fx+.1,-CW,CW);rail(1,xa,xb,-s*CW);
@@ -83,16 +72,29 @@ function floor(f){
  OX=12;bath2(f);dep(f);OX=0;
  /* punto ecológico */
  deco(f);label(f,'♻ PUNTO ECOLÓGICO',18.3,1.25,CW-.09,Math.PI,2.1,.26,'#1fa6d6');col(f,17.2,19.4,CW-.4,CW-.06);
- if(f==0){wallX(0,11,14,CW,[]);wallX(0,28,31,CW,[]);wallX(0,46.6,48,-CW,[]);
-  rail(0,-2.4,0,-CW);rail(0,L,L+2.4,-CW);                                   /* rejas de seguridad del 1.er piso, lado estadio (como en el 2.º) */
-  R(0,'blue',33,37,H-.18,H,-CW-.1,-CW+.1)}
+ if(f==0){R(0,'blue',33,37,H-.18,H,-CW-.1,-CW+.1)}
  else{ gaps2();for(let k=0;k<0;k++){const t=-3+(k+1)*.2,z=-D+k*.36;R(1,'stair',33.06,36.94,-3,t,z,z+.36);for(const x of[33.1,36.9]){R(1,'blue',x-.03,x+.03,t,t+.95,z,z+.06);R(1,'blue',x-.03,x+.03,t+.9,t+.95,z,z+.36)}}
-  endStairs(0);endStairs(1);for(const x of[]){R(1,'blue',x-.04,x+.04,.95,1.03,-CW,CW);R(1,'blue',x-.04,x+.04,.45,.5,-CW,CW);for(const z of[-CW,0,CW])R(1,'blue',x-.05,x+.05,0,1.03,z-.05,z+.05);col(1,x-.1,x+.1,-CW,CW)}
+  for(const x of[]){R(1,'blue',x-.04,x+.04,.95,1.03,-CW,CW);R(1,'blue',x-.04,x+.04,.45,.5,-CW,CW);for(const z of[-CW,0,CW])R(1,'blue',x-.05,x+.05,0,1.03,z-.05,z+.05);col(1,x-.1,x+.1,-CW,CW)}
   R(2,'roof',-.5,L+.5,H,H+.15,-D-.5,D+.5);for(const z of[-D-.5,D+.5])R(2,'blue',-.5,L+.5,H,H+.2,z-.06,z+.06);for(const x of[-.5,L+.5])R(2,'blue',x-.06,x+.06,H,H+.2,-D-.5,D+.5);
   for(let x=0;x<L;x+=.6)R(2,'roof',x,x+.05,H+.15,H+.2,-D-.5,D+.5)}
- if(f==1){sign(1,6,1.9,D+.07,0);sign(1,L+.07,1.9,-4,Math.PI/2);sign(1,-.07,1.9,-4,-Math.PI/2)}
+ if(f==1){sign(1,6,1.9,D+.07,0)}
 }
 floor(0);floor(1);
+/* ── GIRO DE 180° DEL PABELLÓN ──
+   Toda la distribución (aulas, laboratorios, baños, depósito y vanos) gira sobre el centro: x → L−x, z → −z.
+   Se hace antes de armar las mallas. Las escaleras y lo que va con ellas se construye después, ya en su sitio. */
+(()=>{
+ for(const l of lists)for(const m in l)for(const b of l[m]){b[0]=L-b[0];b[2]=-b[2]}
+ for(const a of cols)for(const c of a){const[x0,x1,z0,z1]=c;c[0]=L-x1;c[1]=L-x0;c[2]=-z1;c[3]=-z0}
+ for(const grp of g)for(const o of grp.children)if(o.isMesh){o.position.x=L-o.position.x;o.position.z=-o.position.z;o.rotation.y+=Math.PI}
+ for(const r of rooms){const X0=r.X,Z0=r.Z;r.X=u=>L-X0(u);r.Z=v=>-Z0(v);r.s=-r.s;r.ex=-r.ex}
+})();
+/* grupo por piso para lo que se dibuja con las coordenadas de antes del giro (señales, extintores, tachos) */
+const girado=g.map(grp=>{const q=new THREE.Group();q.position.x=L;q.rotation.y=Math.PI;grp.add(q);return q});
+/* solo hay escaleras en los dos extremos, ambas del lado de Gráficas (+z): se empieza abajo en ese lado */
+endStairs(0);endStairs(1);
+sign(1,L+.07,1.9,-4,Math.PI/2);sign(1,-.07,1.9,-4,-Math.PI/2);
+rail(0,-2.4,0,-CW);rail(0,L,L+2.4,-CW);                                     /* rejas del 1.er piso, lado estadio */
 const q0=new THREE.Quaternion(),ub=new THREE.BoxGeometry(1,1,1),M4=new THREE.Matrix4();
 lists.forEach((l,f)=>{const grp=f==2?roofG:g[f];for(const m in l){const a=l[m],im=new THREE.InstancedMesh(ub,mats[m],a.length);
  a.forEach((b,i)=>{M4.compose(new THREE.Vector3(b[0],b[1],b[2]),q0,new THREE.Vector3(b[3]||.001,b[4]||.001,b[5]||.001));im.setMatrixAt(i,M4)});
