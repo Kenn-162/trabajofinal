@@ -69,7 +69,7 @@
         if(rnd()<.7)flowers.push([px+nxv*side*.2+(rnd()-.5)*.5,py+(rnd()-.5)*.5,pz+nzv*side*.2+(rnd()-.5)*.5])}}
     if(collide){const pad=.4;obst(Math.min(x0,x1)-pad,Math.max(x0,x1)+pad,Math.min(z0,z1)-pad,Math.max(z0,z1)+pad)}
   }
-  seg(XW,ZN,-GAP,ZN,true);seg(GAP,ZN,XE,ZN,true);   /* norte (Panamericana) con portón al centro */
+  seg(XW,ZN,-12.8,ZN,true);seg(GAP,ZN,XE,ZN,true);   /* norte (Panamericana) con portón al centro */
   seg(XE,ZN,XE,ZS);                                   /* este */
   seg(XE,ZS,XW,ZS);                                   /* sur */
   seg(XW,ZS,XW,ZN);                                   /* oeste */

@@ -35,11 +35,13 @@
   const electrico=T('elec',256,320,(c,w,h)=>{marco(c,w,h,'#f7c600','#111');c.strokeStyle='#111';c.lineWidth=12;c.lineJoin='round';c.beginPath();c.moveTo(128,32);c.lineTo(228,210);c.lineTo(28,210);c.closePath();c.stroke();
     c.fillStyle='#111';c.beginPath();[[142,76],[102,146],[126,146],[108,196],[160,122],[134,122],[158,76]].forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.closePath();c.fill();texto(c,'RIESGO ELÉCTRICO',128,268,44,222,'#111')});
 
+  const rojo=S(0xb81713,.4,{metalness:.2});
+  const pulsador=T('pulsa',128,128,(c,w,h)=>{c.fillStyle='#c8201c';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(20,18,88,66);c.fillStyle='#14161a';c.beginPath();c.arc(64,51,22,0,7);c.fill();c.fillStyle='#c8201c';c.beginPath();c.arc(64,51,12,0,7);c.fill();texto(c,'PULSAR',64,105,28,108)});
   const geos=new Map(),materiales=new Map();
   function pon(parent,t,w,h,x,y,z,ry=0){
     const k=w+'x'+h;if(!geos.has(k))geos.set(k,new THREE.PlaneGeometry(w,h));
     if(!materiales.has(t))materiales.set(t,new THREE.MeshBasicMaterial({map:t,color:0xdddddd}));
-    const m=new THREE.Mesh(geos.get(k),materiales.get(t));m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
+    const m=new THREE.Mesh(geos.get(k),materiales.get(t));m.userData.senal=true;m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
   const cajaG=new THREE.BoxGeometry(1,1,1);
   const cubo=(parent,mat,w,h,d,x,y,z)=>{const m=new THREE.Mesh(cajaG,mat);m.scale.set(w,h,d);m.position.set(x,y,z);parent.add(m);return m};
   const varilla=S(0x8a929c,.4,{metalness:.8}),carcasa=S(0xf4f5f6,.5),foco=new THREE.MeshBasicMaterial({color:0xfff7d8}),piloto=new THREE.MeshBasicMaterial({color:0xff3b30}),tablero=S(0x8e979f,.45,{metalness:.65});
@@ -64,25 +66,31 @@
     pon(P_,emergencia,2,.5,.13,2.52,0,Math.PI/2);pon(P_,emergencia,2,.5,L-.13,2.52,0,-Math.PI/2);
     /* 3 · señales en las paredes del pasillo. lado: +1 = pared z=+CW, -1 = pared z=-CW */
     const muro=(t,w,h,x,y,lado)=>pon(P_,t,w,h,x,y,lado*(CW-.072),lado>0?Math.PI:0);
-    for(const [x,lado] of [[2.4,1],[8.9,-1],[24.2,1],[36,-1],[42,1],[53.8,-1],[62.4,1],[63,-1]]){
+    for(const [x,lado] of [[3.1,1],[8.9,-1],[24.2,1],[36,-1],[36.8,1],[53.8,-1],[62.4,1],[63,-1]]){
       const dx=cercana(x)-x,derecha=lado>0?dx<0:dx>0;              /* en z=+CW la derecha del observador es -x */
       muro(salida(derecha?DER:IZQ),.9,.338,x,2.2,lado)}
-    for(const x of[8,25,40,58])muro(extintor,.34,.425,x,2.22,1);   /* sobre los extintores que ya existían */
+    for(const x of[8,25,40,58])muro(extintor,.34,.425,x,2.06,1);   /* sobre los extintores colgados (js/04g-equipos.js) */
     for(const [x,lado] of [[7,1],[24.8,-1],[61.9,1]])muro(zonaSegura,.46,.575,x,1.55,lado);
     muro(botiquin,.36,.45,49.7,1.65,-1);cubo(P_,carcasa,.42,.34,.14,49.7,1.08,-CW+.13);cubo(P_,piloto,.16,.05,.01,49.7,1.08,-CW+.205);cubo(P_,piloto,.05,.16,.01,49.7,1.08,-CW+.205);
     muro(electrico,.36,.45,53.8,1.55,-1);cubo(P_,tablero,.46,.6,.1,53.8,.82,-CW+.11);
     for(const x of[9.8,63.2])muro(nofumar,.34,.425,x,1.55,-1);
-    for(const x of[2,42]){muro(alarma,.32,.4,x,1.75,1);cubo(P_,piloto,.14,.14,.07,x,1.32,CW-.1)}
+    for(const x of[1.5,42]){muro(alarma,.32,.4,x,1.95,1);cubo(P_,rojo,.2,.2,.07,x,1.35,CW-.095);
+      pon(P_,pulsador,.17,.17,x,1.35,CW-.132,Math.PI)}
     /* escaleras de evacuación (2.º piso) */
     if(f===1)for(const [x,lado] of [[12.5,-1],[29.5,1],[46.5,-1]])
-      pon(P_,salida(FRENTE,'ESCALERA'),1.15,.43,x,2.42,lado*(CW-.13),lado>0?Math.PI:0);
+      {pon(P_,salida(FRENTE,'ESCALERA'),1.15,.43,x,2.38,lado*(CW-.13),lado>0?Math.PI:0);
+       cubo(P_,carcasa,1.19,.47,.03,x,2.38,lado*(CW-.108));for(const d of[-.46,.46])cubo(P_,varilla,.02,.24,.02,x+d,2.72,lado*(CW-.108))}
     /* 4 · luces de emergencia y detectores de humo */
     for(let x=5;x<L;x+=10){
       cubo(P_,carcasa,.42,.16,.09,x+3.2,2.56,-CW+.11);for(const d of[-.12,.12])cubo(P_,foco,.1,.09,.02,x+3.2+d,2.56,-CW+.165);
       cubo(P_,carcasa,.18,.05,.18,x+1.2,H-.1,.55);cubo(P_,piloto,.03,.015,.03,x+1.2,H-.133,.55)}
-    /* 5 · flechas de evacuación pintadas en el piso */
-    const piso=T('piso',256,96,(c,w,h)=>{marco(c,w,h,VERDE);flecha(c,64,48,.8,0);flecha(c,128,48,.8,0);flecha(c,192,48,.8,0)});
-    for(let x=3;x<L-1;x+=4.5){const m=pon(P_,piso,.9,.34,x,.022,x%9<4.5?1.35:-1.35,0);m.rotation.set(-Math.PI/2,0,cercana(x)>x?0:Math.PI)}
+    /* 5 · galones de evacuación en el centro del pasillo, apuntando a la salida más cercana.
+       Donde cambia el sentido (a mitad de camino entre dos salidas) no se pinta nada. */
+    const piso=T('piso',256,128,(c,w,h)=>{c.strokeStyle='#3dff9a';c.lineWidth=26;c.lineJoin=c.lineCap='round';
+      for(const x of[40,105,170]){c.beginPath();c.moveTo(x,22);c.lineTo(x+44,64);c.lineTo(x,106);c.stroke()}});
+    const cortes=exits.slice(1).map((b,i)=>(b+exits[i])/2);
+    for(let x=3;x<L-1;x+=4){if(cortes.some(q=>Math.abs(q-x)<2))continue;
+      const m=pon(P_,piso,1.1,.55,x,.022,0,0);m.rotation.set(-Math.PI/2,0,cercana(x)>x?0:Math.PI);m.material.color.setHex(0xffffff);m.material.transparent=true;m.material.depthWrite=false}
     /* 6 · dentro de cada aula: salida sobre la puerta, zona segura, luz de emergencia y detector */
     for(const r of rooms.filter(r=>r.f===f)){
       const z=r.s*(CW+.072),ry=r.s>0?0:Math.PI;

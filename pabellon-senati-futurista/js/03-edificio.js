@@ -57,8 +57,7 @@ function endStairs(e){const s=e?1:-1,xa=e?L:-2.4,xb=e?L+2.4:0,fx=e?xb:xa,zb=CW+5
  [[xa+.08,-s*(CW+.05),0],[xb-.08,-s*(CW+.05),0],[xa+.08,s*(CW+3),-1.7],[xb-.08,s*(CW+3),-1.7]].forEach(p=>R(1,'blue',p[0]-.06,p[0]+.06,p[2],H,p[1]-.06,p[1]+.06));
  R(2,'roof',xa-.2,xb+.2,H,H+.1,-s*(CW+.1),s*(CW+3.2));R(2,'blue',xa-.2,xb+.2,H,H+.14,s*(CW+3.2)-.05,s*(CW+3.2)+.05);
  zones.push([xa+.3,xb-.3,s,zb]);for(const x of[xa,xb])col(0,x-.05,x+.05,s*CW,s*zb);col(0,xa,xb,s*CW-.05,s*CW+.05)}
-function deco(f){[8,25,40,58].forEach(x=>{R(f,'red',x-.1,x+.1,0,.55,CW-.35,CW-.15);R(f,'black',x-.04,x+.04,.55,.65,CW-.28,CW-.22);R(f,'red',x-.17,x+.17,1.5,1.9,CW-.075,CW-.06)});
- [3,20,26,37,43,58,64].forEach((x,i)=>{R(f,'white',x-.4,x+.4,1.15,1.8,-CW+.06,-CW+.075);R(f,['pbl','pye','pgr'][i%3],x-.35,x+.35,1.2,1.75,-CW+.075,-CW+.09)})}
+function deco(f){[3,20,26,37,43,58,64].forEach((x,i)=>{R(f,'white',x-.4,x+.4,1.15,1.8,-CW+.06,-CW+.075);R(f,['pbl','pye','pgr'][i%3],x-.35,x+.35,1.2,1.75,-CW+.075,-CW+.09)})}
 /* floor skeleton */
 function floor(f){
  if(f==0)R(0,'slab',-.3,L+.3,-.12,0,-D-.3,D+.3);else{[[-.3,11],[17,28],[34,45],[55,L+.3]].forEach(a=>R(1,'slab',a[0],a[1],-.15,0,-D-.3,D+.3));[[11,17],[28,34]].forEach(a=>R(1,'slab',a[0],a[1],-.15,0,-CW,CW));R(1,'slab',45,55,-.15,0,-CW,D+.3);R(1,'slab',48,55,-.15,0,-D-.3,-CW)}
@@ -73,7 +72,6 @@ function floor(f){
  OX=12;bath2(f);dep(f);OX=0;
  /* punto ecológico */
  deco(f);label(f,'♻ PUNTO ECOLÓGICO',18.3,1.25,CW-.09,Math.PI,2.1,.26,'#1fa6d6');col(f,17.2,19.4,CW-.4,CW-.06);
- ['brown','dgreen','cream','navy','bk'].forEach((m,k)=>{const x=17.45+k*.42;R(f,m,x-.18,x+.18,0,.72,CW-.38,CW-.07);R(f,m,x-.2,x+.2,.72,.8,CW-.4,CW-.06)});
  if(f==0){wallX(0,11,14,-CW,[]);wallX(0,28,31,CW,[]);wallX(0,45,48,-CW,[]);R(0,'blue',33,37,H-.18,H,-CW-.1,-CW+.1)}
  else{ gaps2();for(let k=0;k<0;k++){const t=-3+(k+1)*.2,z=-D+k*.36;R(1,'stair',33.06,36.94,-3,t,z,z+.36);for(const x of[33.1,36.9]){R(1,'blue',x-.03,x+.03,t,t+.95,z,z+.06);R(1,'blue',x-.03,x+.03,t+.9,t+.95,z,z+.36)}}
   endStairs(0);endStairs(1);for(const x of[]){R(1,'blue',x-.04,x+.04,.95,1.03,-CW,CW);R(1,'blue',x-.04,x+.04,.45,.5,-CW,CW);for(const z of[-CW,0,CW])R(1,'blue',x-.05,x+.05,0,1.03,z-.05,z+.05);col(1,x-.1,x+.1,-CW,CW)}

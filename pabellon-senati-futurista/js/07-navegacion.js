@@ -8,7 +8,7 @@ btn('vWalk').onclick=()=>walk(1.2+PAV.x,PAV.z,1,-Math.PI/2);
 /* Encuadre cinematográfico */
 btn('vAerial').onclick=()=>toOrbit([120,150,185],[-10,0,-30],'vAerial');   /* dron alto: campus Independencia */
 btn('vStreet').onclick=()=>toOrbit([0,1.8,-134],[0,2.6,10],'vStreet');     /* a pie: eje del INGRESO SENATI */
-btn('vGate').onclick=()=>toOrbit([9,6.5,-180],[0,2.2,-159],'vGate');            /* frente del ingreso, visto desde la Panamericana */
+btn('vGate').onclick=()=>toOrbit([3,7.5,-183],[-2,2.2,-159],'vGate');            /* frente del ingreso, visto desde la Panamericana */
 btn('vPhoto').onclick=()=>toOrbit([16+PAV.x,4.2,-21+PAV.z],[-11+PAV.x,3.0,.5+PAV.z],'vPhoto');    /* postal: fachada + pirámide */
 const pad=btn('pad');
 const go=btn('go');rooms.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(r=>{const o=document.createElement('option');o.value=rooms.indexOf(r);o.textContent=r.name+(r.f?' (piso 2)':' (piso 1)');go.appendChild(o)});

@@ -87,6 +87,8 @@ La metodología completa para repetir este upgrade en cualquier escena three.js 
 
 
 ## Últimos cambios
+- **Puerta de ENTRADA de tamaño normal** y segundo portón de carros y motos a su lado; guardias animados (`js/05b-guardias.js`).
+- **Extintores colgados en la pared y tachos de reciclaje rediseñados** (`js/04g-equipos.js`); señales y flechas del pasillo corregidas.
 - **Ingreso con rejas (`js/04d-entrada.js`):** puertas separadas de ENTRADA y SALIDA con pasillos enrejados, caseta de vigilancia al centro, portón de carros y motos a la izquierda de la salida (visto desde la calle), pluma, señal de 10 km/h y cámaras. Guardias en `js/05b-guardias.js`. Vista rápida: botón **Ingreso**.
 - **Aires acondicionados (`js/04e-aires.js`):** nuevo diseño de la unidad interior (con pantalla 18°C y brisa) y de la condensadora exterior.
 - **Señalización de seguridad (`js/04f-senales.js`):** rutas de evacuación, salidas, zonas seguras, puntos de reunión, extintores, alarmas, botiquín, advertencias, luces de emergencia y detectores de humo.

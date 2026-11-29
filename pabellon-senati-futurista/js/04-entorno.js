@@ -266,7 +266,7 @@ const portalBlue=S(0x1646a0,.38,{metalness:.55,envMapIntensity:1.0});
 /* el portal, la caseta y la pluma del ingreso se construyen en js/04d-entrada.js */
 /* banderas en el portal: SENATI y Perú */
 function poleAt(x,z){box(0xcfd3d8,x-.06,x+.06,0,9.4,z-.06,z+.06);const ball=cylM(S(0xd4af37,.3,{metalness:.85,envMapIntensity:1.3}),.17,.17,.3,x,9.5,z,10)}
-poleAt(-10.8,-160.7);poleAt(10.8,-160.7);
+poleAt(-17.4,-160.7);poleAt(10.8,-160.7);
 
 /* ── PLAYA DE ESTACIONAMIENTO (con techos solares) ───────── */
 asphalt(-118,-16,-152,-112,11);
@@ -748,7 +748,7 @@ function palm(x,z,s=1){const t=new THREE.Group();
     frond.rotation.z=-(.18+Math.random()*.5);frond.rotation.x=(Math.random()-.5)*.28;frond.castShadow=true;pivot.add(frond)}
   for(let k=0;k<3;k++){const nut=new THREE.Mesh(new THREE.SphereGeometry(.1*s,6,5),S(0x5a4632,.9));nut.position.set((Math.random()-.5)*.3*s,-.12*s,(Math.random()-.5)*.3*s);crown.add(nut)}
   t.position.set(x,0,z);t.rotation.y=Math.random()*6.28;scene.add(t);solid(x,z,.3*s)}
-palm(-12.5,-157.5,1.15);palm(12.5,-157.5,1.15);         /* portal de ingreso */
+palm(-15.4,-155.6,1.15);palm(12.5,-157.5,1.15);         /* portal de ingreso */
 palm(28.5,28.5,.9);palm(-96,29,.85);                     /* marco de artes gráficas */
 
 /* ── VEHÍCULOS + CONOS ───────────────────────────────────── */
@@ -896,7 +896,7 @@ const peruTex=tex(256,160,(c,w,h)=>{c.fillStyle='#d91023';c.fillRect(0,0,w,h);c.
 function makeFlag(texImg,x,y,z,ry=0){const fg=new THREE.PlaneGeometry(2.3,1.45,22,10);fg.translate(1.15,0,0);
   const f=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({map:texImg,side:THREE.DoubleSide,roughness:.85,metalness:.02,envMapIntensity:.3}));
   f.position.set(x,y,z);f.rotation.y=ry;f.castShadow=true;scene.add(f);return f}
-const flag=makeFlag(flagTex,-10.7,8.35,-160.7,0);
+const flag=makeFlag(flagTex,-17.3,8.35,-160.7,0);
 const flagPeru=makeFlag(peruTex,10.7,8.35,-160.7,Math.PI);
 const flagBase=flag.geometry.attributes.position.array.slice();
 const flagPeruBase=flagPeru.geometry.attributes.position.array.slice();

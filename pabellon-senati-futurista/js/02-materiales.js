@@ -96,5 +96,5 @@ function wallX(f,x0,x1,z,gaps,t=.12){let c=x0;const a=z-t/2,b=z+t/2;
   if(q[4]){const zc=z-Math.sign(z)*.1;R(f,'curtain',q[0]+.02,q[0]+.3,q[2]-.1,q[3]+.05,zc-.01,zc+.01);R(f,'curtain',q[1]-.3,q[1]-.02,q[2]-.1,q[3]+.05,zc-.01,zc+.01);R(f,'glass',q[0],q[1],q[2],q[3],z-.02,z+.02);const m=(q[0]+q[1])/2;R(f,'blue',m-.025,m+.025,q[2],q[3],z-.04,z+.04)}c=q[1]}
  if(x1>c){R(f,'wall',c,x1,0,H,a,b);col(f,c,x1,a,b)}}
 function wallZ(f,z0,z1,x,t=.12){R(f,'wall',x-t/2,x+t/2,0,H,z0,z1);col(f,x-t/2,x+t/2,z0,z1)}
-function label(f,txt,x,y,z,ry,w,h,bg,fg='#fff'){const t=tex(256,64,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(0,0,W,10);c.fillStyle=fg;c.font='bold 34px "Barlow Condensed",Arial Narrow,Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W/2,H/2+2)});
+function label(f,txt,x,y,z,ry,w,h,bg,fg='#fff'){const t=tex(256,64,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(0,0,W,10);c.fillStyle=fg;c.font='bold 34px "Barlow Condensed",Arial Narrow,Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W/2,H/2+2,W-14)});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));m.position.set(x+OX,y,z);m.rotation.y=ry;g[f].add(m)}
