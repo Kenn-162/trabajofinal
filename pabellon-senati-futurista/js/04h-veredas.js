@@ -19,25 +19,27 @@
       m.rotation.x=-Math.PI/2;m.position.set(aLoLargoDeX?q+.25:(x0+x1)/2,.03,aLoLargoDeX?(z0+z1)/2:q+.25);scene.add(m)}}
 
   /* ── calzada de ingreso: vereda a cada lado, desde los portones hasta la pista sur ── */
-  for(const [z0,z1] of [[-150,31.2],[37.2,57.8]])vereda(-9,-5.8,z0,z1,'x1');
-  vereda(5.8,9,-150,57.8,'x0');
-  cebra(-9,-5.8,31.2,37.2,false);                             /* cruce de la calle del pabellón */
+  for(const [z0,z1] of [[-150,32.6],[35.9,60]])vereda(-9,-5.8,z0,z1,'x1');
+  vereda(5.8,9,-150,60,'x0');
+  boxM(sardinel,-9,-5.8,0,.095,32.54,32.72);boxM(sardinel,-9,-5.8,0,.095,35.78,35.96);   /* sardinel de las esquinas */
+  cebra(-9,-5.8,32.6,35.9,false);                             /* cruce de la calle del pabellón */
   cebra(-5.8,5.8,-150,-147.6,true);                           /* cruce junto al ingreso */
   cebra(-5.8,5.8,28.2,30.6,true);cebra(-5.8,5.8,55.2,57.6,true);
 
   /* ── calle entre Artes Gráficas y el pabellón: veredas más anchas ── */
-  vereda(-123,-9,30.35,32.6,'z1');vereda(-123,-9,35.9,38,'z0');
+  vereda(-121.2,-9,30.35,32.6,'z1');vereda(-121.2,-9,35.9,38,'z0');
   lineY(-123,-9,32.95,0xe3b93c,.8,.22);lineY(-123,-9,35.55,0xe3b93c,.8,.22);
   cebra(-45,-42.6,32.6,35.9,false);
 
   /* ── pista oeste ── */
-  for(const [z0,z1] of [[-146,31.2],[37.2,57.8]])vereda(-123,-121.2,z0,z1,'x0');
-  vereda(-130.8,-129,-146,57.8,'x1');
-  cebra(-123,-121.2,31.2,37.2,false);cebra(-129,-123,28,30.4,true);
+  for(const [z0,z1] of [[-146,32.6],[35.9,60]])vereda(-123,-121.2,z0,z1,'x0');
+  boxM(sardinel,-123,-121.2,0,.095,32.54,32.72);boxM(sardinel,-123,-121.2,0,.095,35.78,35.96);
+  vereda(-130.8,-129,-146,60,'x1');
+  cebra(-123,-121.2,32.6,35.9,false);cebra(-129,-123,28,30.4,true);
 
   /* ── pista sur (el muro queda al otro lado) ── */
   for(const [x0,x1] of [[-174,-130.8],[-121.2,-9],[9,174]])vereda(x0,x1,57.8,60,'z1');
-  cebra(-9,9,57.8,60,true);cebra(-1.3,1.3,60,66.2,false);       /* hacia la puerta del muro sur */
+  cebra(-5.8,5.8,57.8,60,true);cebra(-129,-123,57.8,60,true);cebra(-1.3,1.3,60,66.2,false);       /* hacia la puerta del muro sur */
 
   /* ── estudiantes caminando por las veredas (se crean cuando ya existe person()) ── */
   const RUTAS=[[-7,-140,-7,-20],[7.2,-120,7.2,-5],[-7,-12,-7,26],[7.2,6,7.2,52],[-7,40,-7,54],[7.2,-60,7.2,40],

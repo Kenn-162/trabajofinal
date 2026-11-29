@@ -36,17 +36,17 @@
   };
   const IDS={high:'qHigh',medium:'qMed',low:'qLow'};
   const ALIAS={alta:'high',high:'high',media:'medium',medium:'medium',baja:'low',low:'low'};
-  let cur='high';
+  let cur='medium';
 
   function apply(k,notify){
-    const q=Q[k];if(!q)return;cur=k;
+    const q=Q[k];if(!q)return;cur=k;window.__calidad=k;
     /* 1 · resolución interna (render + post-proceso) */
     renderer.setPixelRatio(q.pr);composer.setPixelRatio(q.pr);size();
     /* 2 · sombras */
     sun.shadow.mapSize.set(q.shadow,q.shadow);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
     sun.shadow.normalBias=q.nb;
-    renderer.shadowMap.autoUpdate=q.live;renderer.shadowMap.needsUpdate=true;
+    renderer.shadowMap.autoUpdate=!!q.live&&k==='high';renderer.shadowMap.needsUpdate=true;
     /* 3 · post-proceso */
     bokehPass.enabled=q.dof;bloomPass.enabled=q.bloom;
     gradePass.uniforms['uGrain'].value=q.grain;gradePass.uniforms['uVig'].value=q.vig;
@@ -55,13 +55,15 @@
     const t=document.getElementById('qTxt');if(t)t.textContent=q.txt;
     const lb=document.querySelector('#livebadge span');if(lb)lb.textContent='· '+q.badge;
     const sh=document.getElementById('shot');if(sh)sh.textContent='Capturar imagen (PNG · '+q.capName+')';
-    try{localStorage.setItem('senatiCalidad',k)}catch(e){}
+    if(notify){manual=true;try{localStorage.setItem('senatiCalidad2',k)}catch(e){}}   /* solo se recuerda lo que elige la persona */
     if(notify&&typeof toast==='function')toast('Calidad '+q.name+' aplicada');
   }
 
   /* Sombras de Calidad Baja: se refrescan a 4 Hz y al interactuar (personas, pisos, ambiente) */
   const poke=()=>{if(!Q[cur].live)renderer.shadowMap.needsUpdate=true};
   setInterval(poke,250);
+  /* Calidad Media: las sombras se recalculan cada 3 cuadros (en Alta, en todos) */
+  let nf=0;(function sombras(){requestAnimationFrame(sombras);if(cur==='medium'&&++nf%3===0)renderer.shadowMap.needsUpdate=true})();
   ['click','change','keyup'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(poke,40),true));
 
   /* Captura PNG a la resolución de cada nivel (4K · Full HD · HD) */
@@ -86,8 +88,16 @@
 
   /* Nivel inicial: ?calidad= → guardado → automático (software = Baja, táctil = Media, resto = Alta) */
   let ini=null;
-  try{ini=ALIAS[(new URLSearchParams(location.search).get('calidad')||'').toLowerCase()]||ALIAS[localStorage.getItem('senatiCalidad')]||null}catch(e){}
-  if(!ini)ini=SW?'low':(matchMedia('(pointer:coarse)').matches?'medium':'high');
+  try{ini=ALIAS[(new URLSearchParams(location.search).get('calidad')||'').toLowerCase()]||ALIAS[localStorage.getItem('senatiCalidad2')]||null}catch(e){}
+  /* sin elección previa: Media (Baja si no hay GPU). En automático, si va lento se baja solo a Baja */
+  let manual=!!ini;
+  if(!ini)ini=SW?'low':'medium';
   apply(ini,false);
+  /* vigilante de fluidez: dos mediciones seguidas por debajo de 28 FPS → Calidad Baja */
+  {let t0=0,n=0,lentas=0;const ini_=performance.now();
+   (function vigilar(t){if(manual||cur==='low')return;requestAnimationFrame(vigilar);
+     if(t===undefined||document.hidden||t-ini_<6000){t0=t||0;n=0;return}
+     n++;if(t-t0>=3000){const f=n*1000/(t-t0);lentas=f<28?lentas+1:0;t0=t;n=0;
+       if(lentas>=2){apply('low',false);if(typeof toast==='function')toast('Se activó Calidad Baja para que vaya más fluido')}}})();}
   window.setCalidad=k=>apply(ALIAS[String(k).toLowerCase()]||k,true);
 })();
