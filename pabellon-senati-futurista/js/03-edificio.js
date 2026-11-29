@@ -8,8 +8,6 @@ function room(f,i,s,lab){
  wallZ(f,s*CW,s*D,x1);if(i%2==0)wallZ(f,s*CW,s*D,x0);
  Q(lab?'floorL':'floorR',0,W,0,.012,0,D-CW);
  [1.8,4.2].forEach(v=>Q('light',2.4,3,H-.04,H-.01,v-.6,v+.6));
- [1.8,4.2].forEach(v=>Q('acon',.07,.27,2.2,2.5,v-.45,v+.45));           /* 2 split ACs on left wall */
- [1.7,3.8].forEach(u=>R(f,'acout',X(u)-.4,X(u)+.4,2.15,2.75,s*(D+.06),s*(D+.34)));
  Q('metal',5.38,5.44,.95,2.05,1.3,4.7);Q('white',5.34,5.38,1,2,1.35,4.65);   /* whiteboard */
  Q('door',.4,.45,0,2.05,.08,1);                                               /* open door leaf */
  const n=(f+1)*100+i*2+(s>0?1:2),name=(lab?'CÓMPUTO ':'AULA ')+n,seats=[];

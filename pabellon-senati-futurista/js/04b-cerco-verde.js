@@ -89,17 +89,5 @@
    const fg=new THREE.SphereGeometry(.055,5,4),fi=new THREE.InstancedMesh(fg,new THREE.MeshStandardMaterial({color:0xb8a7ee,roughness:.6,emissive:0x3a2f66,emissiveIntensity:.25}),flowers.length);
    flowers.forEach(([x,y,z],i)=>{d.position.set(x,y,z);d.rotation.set(0,0,0);d.scale.set(1,1,1);d.updateMatrix();fi.setMatrixAt(i,d.matrix)});scene.add(fi)}
 
-  /* ── Portón de ingreso (hojas abiertas contra el borde de la calzada) + postes altos + cartel SENATI ① 3540 ── */
-  for(const s of[-1,1]){
-    boxM(frameM,s*GAP-.2,s*GAP+.2,0,3.7,ZN-.2,ZN+.2);boxM(darkM,s*GAP-.28,s*GAP+.28,3.7,3.85,ZN-.28,ZN+.28);   /* poste alto */
-    const x0=s*(GAP-.25),lf=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.5),meshM);lf.position.set(x0,1.5,ZN+2.5);lf.rotation.y=Math.PI/2;scene.add(lf);   /* hoja abierta */
-    boxM(frameM,x0-.05,x0+.05,2.7,2.8,ZN+.2,ZN+4.8);boxM(frameM,x0-.05,x0+.05,.2,.3,ZN+.2,ZN+4.8);boxM(frameM,x0-.05,x0+.05,.2,2.8,ZN+4.75,ZN+4.85);
-  }
-  {const sg=tex(512,128,(c,w,h)=>{c.fillStyle='#1646a0';c.fillRect(0,0,w,h);c.strokeStyle='#8fb4f2';c.lineWidth=4;c.strokeRect(4,4,w-8,h-8);
-      logo(c,70,64,34,'#ffffff');c.fillStyle='#fff';c.font='900 64px "Barlow Condensed",Arial Narrow,Arial';c.textAlign='left';c.textBaseline='middle';c.fillText('SENATI',122,66);
-      c.beginPath();c.arc(338,64,32,0,7);c.fill();c.fillStyle='#1646a0';c.font='bold 44px Arial';c.textAlign='center';c.fillText('1',338,66);
-      c.fillStyle='#fff';c.font='900 58px Arial';c.textAlign='left';c.fillText('3540',386,68)});
-   const mk=()=>new THREE.MeshBasicMaterial({map:sg});
-   const pn=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.1),mk());pn.position.set(14.2,2.55,ZN-.13);pn.rotation.y=Math.PI;scene.add(pn);   /* cara hacia la calle */
-   boxM(darkM,11.95,16.45,1.95,3.15,ZN-.1,ZN-.05);}
+  /* el ingreso (rejas, puertas, caseta, portón vehicular y cartel ① 3540) está en js/04d-entrada.js */
 }

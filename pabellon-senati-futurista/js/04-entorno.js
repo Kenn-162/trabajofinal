@@ -263,18 +263,10 @@ function hedge(x,z,w=4,d=1.4,h=1.1,c=0x2e5c33){const m=new THREE.Mesh(new THREE.
 for(const hz of[-146,-108,-70,-28,16,52])hedge(132.5,hz+4,3.4,1.6,1.25,hz%2?0x2e5c33:0x3a6b3a);
 /* ── INGRESO SENATI (portal de la Panamericana) ───────────── */
 const portalBlue=S(0x1646a0,.38,{metalness:.55,envMapIntensity:1.0});
-boxM(portalBlue,-8.4,-5.6,0,5.4,-166.5,-164.5);boxM(portalBlue,5.6,8.4,0,5.4,-166.5,-164.5);
-boxM(S(0x0d2f6b,.5,{metalness:.4}),-9.4,9.4,5.4,7.4,-167.3,-163.7);
-const portalFace=new THREE.Mesh(new THREE.PlaneGeometry(17.6,1.9),new THREE.MeshBasicMaterial({map:INGRESO_FACE}));portalFace.position.set(0,6.4,-163.6);scene.add(portalFace);
-box(0xe9ebed,-9.7,-4.3,5.3,5.55,-166.8,-164.2);box(0xe9ebed,4.3,9.7,5.3,5.55,-166.8,-164.2);   /* vierteaguas */
-/* caseta de guardianía + plumas */
-box(0xeef0f2,11.2,14,0,2.5,-166,-162.4);boxM(portalBlue,10.8,14.4,2.5,2.9,-166.4,-162);
-boxM(new THREE.MeshStandardMaterial({color:0x10151d,roughness:.15,metalness:.7,envMapIntensity:1.3}),11.4,13.8,.7,1.9,-162.35,-162.3);
-boxM(S(0xf2f4f6,.4),12.2,13.1,2.9,3.5,-164.6,-163.4);
-{const post=box(0xd8d8d5,2.6,3.2,0,1.15,-160.8,-160.0);const arm=new THREE.Mesh(new THREE.BoxGeometry(6.4,.16,.16),new THREE.MeshStandardMaterial({map:tex(256,24,(c,w,h)=>{c.fillStyle='#f2f2f0';c.fillRect(0,0,w,h);c.fillStyle='#c4231a';for(let x=-h;x<w+h;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x+24,0);c.lineTo(x+24+h,h);c.lineTo(x+h,h);c.closePath();c.fill()}}),roughness:.5,metalness:.3}));arm.position.set(-.6,1.06,-160.4);arm.rotation.z=.32;arm.castShadow=true;scene.add(arm)}
+/* el portal, la caseta y la pluma del ingreso se construyen en js/04d-entrada.js */
 /* banderas en el portal: SENATI y Perú */
 function poleAt(x,z){box(0xcfd3d8,x-.06,x+.06,0,9.4,z-.06,z+.06);const ball=cylM(S(0xd4af37,.3,{metalness:.85,envMapIntensity:1.3}),.17,.17,.3,x,9.5,z,10)}
-poleAt(-6.3,-159.5);poleAt(6.3,-159.5);
+poleAt(-10.8,-160.7);poleAt(10.8,-160.7);
 
 /* ── PLAYA DE ESTACIONAMIENTO (con techos solares) ───────── */
 asphalt(-118,-16,-152,-112,11);
@@ -904,8 +896,8 @@ const peruTex=tex(256,160,(c,w,h)=>{c.fillStyle='#d91023';c.fillRect(0,0,w,h);c.
 function makeFlag(texImg,x,y,z,ry=0){const fg=new THREE.PlaneGeometry(2.3,1.45,22,10);fg.translate(1.15,0,0);
   const f=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({map:texImg,side:THREE.DoubleSide,roughness:.85,metalness:.02,envMapIntensity:.3}));
   f.position.set(x,y,z);f.rotation.y=ry;f.castShadow=true;scene.add(f);return f}
-const flag=makeFlag(flagTex,-6.2,8.35,-159.5,0);
-const flagPeru=makeFlag(peruTex,6.4,8.35,-159.5,Math.PI);
+const flag=makeFlag(flagTex,-10.7,8.35,-160.7,0);
+const flagPeru=makeFlag(peruTex,10.7,8.35,-160.7,Math.PI);
 const flagBase=flag.geometry.attributes.position.array.slice();
 const flagPeruBase=flagPeru.geometry.attributes.position.array.slice();
 

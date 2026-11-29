@@ -1,6 +1,6 @@
 /* modes + walking */
 let mode='orb';const P={x:1.2,z:0,y:0,fl:1,yaw:-Math.PI/2,pitch:0,sp:0,run:false},keys={};
-const btn=id=>document.getElementById(id),setOn=id=>['vOrb','vTop','vWalk','vB1','vB2','vAerial','vStreet','vPhoto'].forEach(i=>btn(i).classList.toggle('on',i===id));
+const btn=id=>document.getElementById(id),setOn=id=>['vOrb','vTop','vWalk','vB1','vB2','vAerial','vStreet','vPhoto','vGate'].forEach(i=>btn(i).classList.toggle('on',i===id));
 function toOrbit(p,t,id){mode='orb';orbit.enabled=true;lamp.intensity=0;pad.style.display='none';view(p,t);setOn(id)}
 btn('vOrb').onclick=()=>toOrbit([46+PAV.x,13,20+PAV.z],[-12+PAV.x,2.5,-3+PAV.z],'vOrb');btn('vTop').onclick=()=>toOrbit([0,165,.1],[0,0,-5],'vTop');
 function walk(x,z,fl,yaw){mode='walk';orbit.enabled=false;lamp.intensity=.7;btn('cx').checked=false;g[1].position.y=3;Object.assign(P,{x,z,fl,yaw,pitch:0,y:fl==2?3:0,sp:0,run:false});mvx=mvz=0;setOn('vWalk');pad.style.display=matchMedia('(pointer:coarse)').matches?'grid':'none'}
@@ -8,6 +8,7 @@ btn('vWalk').onclick=()=>walk(1.2+PAV.x,PAV.z,1,-Math.PI/2);
 /* Encuadre cinematográfico */
 btn('vAerial').onclick=()=>toOrbit([120,150,185],[-10,0,-30],'vAerial');   /* dron alto: campus Independencia */
 btn('vStreet').onclick=()=>toOrbit([0,1.8,-134],[0,2.6,10],'vStreet');     /* a pie: eje del INGRESO SENATI */
+btn('vGate').onclick=()=>toOrbit([9,6.5,-180],[0,2.2,-159],'vGate');            /* frente del ingreso, visto desde la Panamericana */
 btn('vPhoto').onclick=()=>toOrbit([16+PAV.x,4.2,-21+PAV.z],[-11+PAV.x,3.0,.5+PAV.z],'vPhoto');    /* postal: fachada + pirámide */
 const pad=btn('pad');
 const go=btn('go');rooms.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(r=>{const o=document.createElement('option');o.value=rooms.indexOf(r);o.textContent=r.name+(r.f?' (piso 2)':' (piso 1)');go.appendChild(o)});
