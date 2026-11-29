@@ -87,6 +87,9 @@ La metodología completa para repetir este upgrade en cualquier escena three.js 
 
 
 ## Últimos cambios
+- **Escaleras** orientadas todas igual (pie del lado de Gráficas), rejas de seguridad en el 1.er piso (extremos, lado estadio) y retiro de los carteles de la pista.
+- **Veredas** junto a las pistas, con estudiantes caminando (`js/04h-veredas.js`).
+- **Puertas** de las aulas y del ingreso que se abren y cierran con **F**, con un clic o tocándolas (`js/05c-puertas.js`).
 - **Puerta de ENTRADA de tamaño normal** y segundo portón de carros y motos a su lado; guardias animados (`js/05b-guardias.js`).
 - **Extintores colgados en la pared y tachos de reciclaje rediseñados** (`js/04g-equipos.js`); señales y flechas del pasillo corregidas.
 - **Ingreso con rejas (`js/04d-entrada.js`):** puertas separadas de ENTRADA y SALIDA con pasillos enrejados, caseta de vigilancia al centro, portón de carros y motos a la izquierda de la salida (visto desde la calle), pluma, señal de 10 km/h y cámaras. Guardias en `js/05b-guardias.js`. Vista rápida: botón **Ingreso**.

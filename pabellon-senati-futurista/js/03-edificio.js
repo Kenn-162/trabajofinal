@@ -9,7 +9,6 @@ function room(f,i,s,lab){
  Q(lab?'floorL':'floorR',0,W,0,.012,0,D-CW);
  [1.8,4.2].forEach(v=>Q('light',2.4,3,H-.04,H-.01,v-.6,v+.6));
  Q('metal',5.38,5.44,.95,2.05,1.3,4.7);Q('white',5.34,5.38,1,2,1.35,4.65);   /* whiteboard */
- Q('door',.4,.45,0,2.05,.08,1);                                               /* open door leaf */
  const n=(f+1)*100+i*2+(s>0?1:2),name=(lab?'CÓMPUTO ':'AULA ')+n,seats=[];
  label(f,name,X(.85),2.45,s*(CW-.09),s>0?Math.PI:0,.95,.24,lab?'#b98200':'#0d3b9c');
  const chair=(m,u,v)=>{Q(m,u-.2,u+.2,.43,.47,v-.2,v+.2);Q(m,u-.22,u-.18,.47,.85,v-.2,v+.2)};
@@ -50,8 +49,20 @@ const zones=[];
 function rail(f,x0,x1,z){R(f,'blue',x0,x1,.95,1.03,z-.03,z+.03);R(f,'blue',x0,x1,.5,.56,z-.03,z+.03);R(f,'blue',x0,x1,.1,.16,z-.03,z+.03);for(let x=x0;x<=x1+.01;x+=1.5)R(f,'blue',x-.04,x+.04,0,1.03,z-.04,z+.04);col(f,x0,x1,z-.05,z+.05)}
 function flight(xa,xb,s,zb){for(let k=0;k<15;k++){const t=-3+(k+1)*.2,z0=s*(zb-k*.36),z1=s*(zb-(k+1)*.36);R(1,'stair',xa,xb,t-.05,t,z0,z1);for(const x of[xa+.02,xb-.02]){R(1,'blue',x-.03,x+.03,t-.4,t,z0,z1);R(1,'blue',x-.025,x+.025,t,t+.95,z0,z0-s*.05);R(1,'blue',x-.025,x+.025,t+.9,t+.95,z0,z1)}}}
 function stairs(gx,s){flight(gx+.08,gx+2.92,s,D);zones.push([gx+.3,gx+2.7,s,D]);col(0,gx+2.95,gx+3.05,s*CW,s*D);col(1,gx+2.95,gx+3.05,s*CW,s*D)}
-function gaps2(){stairs(11,-1);stairs(28,1);stairs(45,-1);rail(1,14,17,-CW);rail(1,11,17,CW);rail(1,28,34,-CW);rail(1,31,34,CW)}
-function endStairs(e){const s=e?1:-1,xa=e?L:-2.4,xb=e?L+2.4:0,fx=e?xb:xa,zb=CW+5.4;
+/* escalera del bloque x 45…48: al otro lado están los baños, así que se queda en el lado norte. Su pie arranca junto al
+   pasillo (lado Gráficas), sube alejándose y arriba un pasillo corto regresa al corredor del 2.º piso. */
+const ST45={x0:45,xm:46.6,x1:48,zPie:-2.2,zCima:-6.9};
+function stair45(){const{x0,xm,x1,zPie,zCima}=ST45,n=15,paso=(zPie-zCima)/n;
+ for(let k=0;k<n;k++){const t=-3+(k+1)*.2,za=zPie-k*paso,zb=za-paso;R(1,'stair',x0+.08,xm-.06,t-.05,t,za,zb);
+  for(const x of[x0+.1,xm-.08]){R(1,'blue',x-.03,x+.03,t-.4,t,za,zb);R(1,'blue',x-.025,x+.025,t,t+.95,za,za-.05);R(1,'blue',x-.025,x+.025,t+.9,t+.95,za,zb)}}
+ R(1,'slab',x0,xm,-.15,0,-D,zCima);R(1,'floorC',x0,xm,0,.012,-D,zCima);       /* descanso superior */
+ R(1,'slab',xm,x1,-.15,0,-D,-CW);R(1,'floorC',xm,x1,0,.012,-D,-CW);            /* pasillo de regreso */
+ rail(1,x0,x1,-D);rail(1,x0,xm,-CW);
+ for(const y of[.95,.5])R(1,'blue',xm-.03,xm+.03,y,y+.07,zCima,-CW);for(let z=-CW;z>zCima;z-=.8)R(1,'blue',xm-.035,xm+.035,0,1.02,z-.035,z+.035);
+ col(1,xm-.05,xm+.05,zCima,-CW);col(0,xm-.05,xm+.05,-D,-CW);col(0,x0,xm,-D-.05,-D+.05);
+ zones.push([x0+.1,xm-.04,0,zPie,zCima])}
+function gaps2(){stairs(11,1);stairs(28,1);stair45();rail(1,14,17,CW);rail(1,11,17,-CW);rail(1,28,34,-CW);rail(1,31,34,CW)}
+function endStairs(e){const s=1,xa=e?L:-2.4,xb=e?L+2.4:0,fx=e?xb:xa,zb=CW+5.4;
  R(1,'slab',xa,xb,-.15,0,-CW,CW);R(1,'floorC',xa,xb,0,.012,-CW,CW);flight(xa+.06,xb-.06,s,zb);
  R(1,'blue',fx-.04,fx+.04,.95,1.03,-CW,CW);R(1,'blue',fx-.04,fx+.04,.5,.56,-CW,CW);col(1,fx-.1,fx+.1,-CW,CW);rail(1,xa,xb,-s*CW);
  [[xa+.08,-s*(CW+.05),0],[xb-.08,-s*(CW+.05),0],[xa+.08,s*(CW+3),-1.7],[xb-.08,s*(CW+3),-1.7]].forEach(p=>R(1,'blue',p[0]-.06,p[0]+.06,p[2],H,p[1]-.06,p[1]+.06));
@@ -72,12 +83,14 @@ function floor(f){
  OX=12;bath2(f);dep(f);OX=0;
  /* punto ecológico */
  deco(f);label(f,'♻ PUNTO ECOLÓGICO',18.3,1.25,CW-.09,Math.PI,2.1,.26,'#1fa6d6');col(f,17.2,19.4,CW-.4,CW-.06);
- if(f==0){wallX(0,11,14,-CW,[]);wallX(0,28,31,CW,[]);wallX(0,45,48,-CW,[]);R(0,'blue',33,37,H-.18,H,-CW-.1,-CW+.1)}
+ if(f==0){wallX(0,11,14,CW,[]);wallX(0,28,31,CW,[]);wallX(0,46.6,48,-CW,[]);
+  rail(0,-2.4,0,-CW);rail(0,L,L+2.4,-CW);                                   /* rejas de seguridad del 1.er piso, lado estadio (como en el 2.º) */
+  R(0,'blue',33,37,H-.18,H,-CW-.1,-CW+.1)}
  else{ gaps2();for(let k=0;k<0;k++){const t=-3+(k+1)*.2,z=-D+k*.36;R(1,'stair',33.06,36.94,-3,t,z,z+.36);for(const x of[33.1,36.9]){R(1,'blue',x-.03,x+.03,t,t+.95,z,z+.06);R(1,'blue',x-.03,x+.03,t+.9,t+.95,z,z+.36)}}
   endStairs(0);endStairs(1);for(const x of[]){R(1,'blue',x-.04,x+.04,.95,1.03,-CW,CW);R(1,'blue',x-.04,x+.04,.45,.5,-CW,CW);for(const z of[-CW,0,CW])R(1,'blue',x-.05,x+.05,0,1.03,z-.05,z+.05);col(1,x-.1,x+.1,-CW,CW)}
   R(2,'roof',-.5,L+.5,H,H+.15,-D-.5,D+.5);for(const z of[-D-.5,D+.5])R(2,'blue',-.5,L+.5,H,H+.2,z-.06,z+.06);for(const x of[-.5,L+.5])R(2,'blue',x-.06,x+.06,H,H+.2,-D-.5,D+.5);
   for(let x=0;x<L;x+=.6)R(2,'roof',x,x+.05,H+.15,H+.2,-D-.5,D+.5)}
- if(f==1){sign(1,6,1.9,D+.07,0);sign(1,L+.07,1.9,-4,Math.PI/2);sign(1,-.07,1.9,4,-Math.PI/2)}
+ if(f==1){sign(1,6,1.9,D+.07,0);sign(1,L+.07,1.9,-4,Math.PI/2);sign(1,-.07,1.9,-4,-Math.PI/2)}
 }
 floor(0);floor(1);
 const q0=new THREE.Quaternion(),ub=new THREE.BoxGeometry(1,1,1),M4=new THREE.Matrix4();

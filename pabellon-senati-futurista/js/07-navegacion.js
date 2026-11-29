@@ -29,7 +29,7 @@ function walkStep(dt){const fw=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdow
  mvx+=(ix*base-mvx)*k;mvz+=(iz*base-mvz)*k;
  const nx=P.x+mvx*dt,nz=P.z+mvz*dt;if(!blocked(nx,P.z,f))P.x=Math.max(-150,Math.min(150,nx));else mvx=0;if(!blocked(P.x,nz,f))P.z=Math.max(-175,Math.min(98,nz));else mvz=0;
  P.sp=Math.hypot(mvx,mvz);P.run=want&&P.sp>(SPD_WALK+SPD_RUN)/2;
- const lz=P.z-PAV.z,zn=zones.find(q=>P.x>q[0]&&P.x<q[1]&&lz*q[2]>CW&&lz*q[2]<q[3]+1);if(zn){P.y=Math.max(0,Math.min(3,(zn[3]-lz*zn[2])/5.4*3));P.fl=P.y>1.5?2:1}else P.y=P.fl==2?3:groundH(P.x,P.z);
+ const lz=P.z-PAV.z,zn=zones.find(q=>P.x>q[0]&&P.x<q[1]&&(q[2]?lz*q[2]>CW&&lz*q[2]<q[3]+1:lz<q[3]+.05&&lz>-D));if(zn){P.y=Math.max(0,Math.min(3,zn[2]?(zn[3]-lz*zn[2])/5.4*3:(zn[3]-lz)/(zn[3]-zn[4])*3));P.fl=P.y>1.5?2:1}else P.y=P.fl==2?3:groundH(P.x,P.z);
  camera.position.set(P.x,P.y+1.65,P.z);camera.rotation.set(P.pitch,P.yaw,0,'YXZ')}
 const typingTarget=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]');addEventListener('keydown',e=>{if(typingTarget(e))return;keys[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow'))e.preventDefault()});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 pad.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.onpointerdown=()=>keys[k]=1;b.onpointerup=b.onpointerleave=()=>keys[k]=0});

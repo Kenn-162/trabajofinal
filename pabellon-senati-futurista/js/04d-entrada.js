@@ -64,11 +64,8 @@ function texCartel(w,h,bg,lineas,fg='#fff'){return tex(w,h,(c)=>{c.fillStyle=bg;
     for(let z=Z;z<=ZI+.01;z+=.42)boxM(reja,a,b,HR-.02,HR+.03,z-.025,z+.025);              /* techo del pasillo */
     for(const x of[a,b])boxM(reja,x-.03,x+.03,HR-.06,HR+.02,Z,ZI);
     pilar(a,ZI,3.3);pilar(b,ZI,3.3);
-    /* hoja abierta hacia adentro, con marco y manija */
-    const xh=a+.1,z0=Z+.14,z1=z0+1.04;pano(xh,z0,xh,z1,false,HP-.04);
-    for(const z of[z0,z1])boxM(azul,xh-.035,xh+.035,.06,HP-.02,z-.035,z+.035);
-    for(const y of[.06,HP-.09])boxM(azul,xh-.035,xh+.035,y,y+.07,z0,z1);
-    boxM(amar,xh+.04,xh+.09,1.02,1.1,z1-.22,z1-.08);
+    /* la hoja se abre y se cierra: la crea js/05c-puertas.js con estas medidas */
+    window.__puertaIngreso={x:a+.08,z:Z,ancho:b-a-.16,alto:HP-.04,azul,reja,amar};
     rotulos(a,b,'ENTRADA','#0b7a3b',1.5,ZI)}
 
   /* ── caseta de vigilancia, entre las dos puertas ── */

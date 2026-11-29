@@ -50,7 +50,7 @@
   for(const f of[0,1]){
     const P_=g[f];
     /* salidas del piso (x): en el 1.º, los extremos del pasillo; en el 2.º, además las tres escaleras */
-    const exits=f===0?[0,L]:[0,12.5,29.5,46.5,L];
+    const exits=f===0?[0,L]:[0,12.5,29.5,47.3,L];
     const cercana=x=>exits.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
 
     /* 1 · letreros colgantes a lo largo del pasillo */
@@ -77,7 +77,7 @@
     for(const x of[1.5,42]){muro(alarma,.32,.4,x,1.95,1);cubo(P_,rojo,.2,.2,.07,x,1.35,CW-.095);
       pon(P_,pulsador,.17,.17,x,1.35,CW-.132,Math.PI)}
     /* escaleras de evacuación (2.º piso) */
-    if(f===1)for(const [x,lado] of [[12.5,-1],[29.5,1],[46.5,-1]])
+    if(f===1)for(const [x,lado] of [[12.5,1],[29.5,1],[47.3,-1]])
       {pon(P_,salida(FRENTE,'ESCALERA'),1.15,.43,x,2.38,lado*(CW-.13),lado>0?Math.PI:0);
        cubo(P_,carcasa,1.19,.47,.03,x,2.38,lado*(CW-.108));for(const d of[-.46,.46])cubo(P_,varilla,.02,.24,.02,x+d,2.72,lado*(CW-.108))}
     /* 4 · luces de emergencia y detectores de humo */
@@ -106,8 +106,5 @@
     const n=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry));
     pon(scene,t,w,h,x+n.x*.03,y+h/2,z+n.z*.03,ry);pon(scene,t,w,h,x-n.x*.03,y+h/2,z-n.z*.03,ry+Math.PI);solid(x,z,.14)};
   poste(reunion,1.4,1.4,44.2,16,-Math.PI/2);                              /* junto a la pintura ZONA DE SEGURIDAD */
-  poste(reunion,1.2,1.2,PAV.x+20,PAV.z+11.6);
-  poste(zonaSegura,.8,1,PAV.x+44,PAV.z+11.6);
-  poste(salida(DER),1.7,.64,PAV.x+L+4.4,PAV.z+3.2,-Math.PI/2);
-  poste(salida(FRENTE,'SALIDA'),1.7,.64,10.2,-146,0,1.9);                 /* camino hacia la salida del campus */
+
 }
