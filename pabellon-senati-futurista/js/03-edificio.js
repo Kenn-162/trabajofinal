@@ -49,14 +49,44 @@ const zones=[];
 function rail(f,x0,x1,z){R(f,'blue',x0,x1,.95,1.03,z-.03,z+.03);R(f,'blue',x0,x1,.5,.56,z-.03,z+.03);R(f,'blue',x0,x1,.1,.16,z-.03,z+.03);for(let x=x0;x<=x1+.01;x+=1.5)R(f,'blue',x-.04,x+.04,0,1.03,z-.04,z+.04);col(f,x0,x1,z-.05,z+.05)}
 function flight(xa,xb,s,zb){for(let k=0;k<15;k++){const t=-3+(k+1)*.2,z0=s*(zb-k*.36),z1=s*(zb-(k+1)*.36);R(1,'stair',xa,xb,t-.05,t,z0,z1);for(const x of[xa+.02,xb-.02]){R(1,'blue',x-.03,x+.03,t-.4,t,z0,z1);R(1,'blue',x-.025,x+.025,t,t+.95,z0,z0-s*.05);R(1,'blue',x-.025,x+.025,t+.9,t+.95,z0,z1)}}}
 function stairs(gx,s){flight(gx+.08,gx+2.92,s,D);zones.push([gx+.3,gx+2.7,s,D]);col(0,gx+2.95,gx+3.05,s*CW,s*D);col(1,gx+2.95,gx+3.05,s*CW,s*D)}
-/* sin escaleras interiores: los vanos del 2.º piso quedan cerrados con rejas */
-function gaps2(){for(const s of[-1,1]){rail(1,11,17,s*CW);rail(1,28,34,s*CW)}rail(1,45,48,-CW)}
+/* vanos del 2.º piso: rejas en el lado que da al estadio. Antes del giro z=+CW es ese lado; en el lado de Gráficas van las escaleras */
+function gaps2(){rail(1,11,17,CW);rail(1,28,34,CW);rail(1,45,48,-CW)}
+/* reja de piso como la de la foto real: paneles con marco y 4 barrotes horizontales (el del centro parece un portón) */
+function reja(f,x0,x1,z,h=1.3){const n=Math.max(1,Math.round((x1-x0)/1.5)),w=(x1-x0)/n;
+ for(let i=0;i<n;i++){const a=x0+i*w+.05,b=x0+(i+1)*w-.05;
+  for(const y of[.18,.55,.92,h])R(f,'navy',a,b,y-.03,y+.03,z-.025,z+.025);
+  for(const x of[a,(a+b)/2,b])R(f,'navy',x-.03,x+.03,0,x==(a+b)/2?h-.38:h+.03,z-.03,z+.03)}
+ col(f,x0,x1,z-.06,z+.06)}
+/* reja alta tipo portón (como la del pasillo de la foto del 1.er piso): postes y travesaños azules con barrotes finos, de piso a techo */
+function rejaAlta(f,x0,x1,z,h=H-.12){
+ const n=Math.max(2,Math.round((x1-x0)/1.5)),w=(x1-x0)/n;
+ for(let i=0;i<=n;i++)R(f,'blue',x0+i*w-.05,x0+i*w+.05,0,h,z-.05,z+.05);              /* postes */
+ for(const y of[.12,.62,1.12,1.62,2.12,h-.04])R(f,'blue',x0,x1,y-.035,y+.035,z-.04,z+.04);   /* travesaños */
+ for(let x=x0+.2;x<x1-.1;x+=.22)R(f,'navy',x-.012,x+.012,.12,h,z-.015,z+.015);          /* barrotes */
+ const xm=(x0+x1)/2;R(f,'blue',xm-.07,xm+.07,0,h,z-.06,z+.06);                          /* unión de las dos hojas del portón */
+ col(f,x0,x1,z-.08,z+.08)}
+/* escalera central a todo el ancho del vano (lado de Gráficas): sube desde la vereda hasta el pasillo del 2.º piso.
+   Ocupa el vano de pared a pared; debajo y en el hueco del lado estadio todo queda cerrado con rejas (nadie entra ahí). */
+function bayStairs(x0,x1){const top=D-5.4;
+ flight(x0+.04,x1-.04,1,D);
+ const xm=(x0+x1)/2;                                              /* pasamanos central */
+ for(let k=0;k<15;k++){const t=-3+(k+1)*.2,z0=D-k*.36,z1=D-(k+1)*.36;R(1,'blue',xm-.025,xm+.025,t,t+.95,z0-.05,z0);R(1,'blue',xm-.025,xm+.025,t+.9,t+.95,z1,z0)}
+ R(1,'slab',x0,x1,-.15,0,CW,top);R(1,'floorC',x0,x1,0,.012,CW,top);   /* descanso entre el último peldaño y el pasillo */
+ zones.push([x0+.3,x1-.3,1,D]);
+ for(const f of[0,1])for(const x of[x0,x1])col(f,x-.05,x+.05,CW,D);
+ rejaAlta(0,x0+.05,x1-.05,CW+.06);                                /* por dentro, bajo la escalera: reja de piso a techo junto al pasillo */
+ rejaAlta(0,x0+.05,x1-.05,-CW-.06);                               /* hueco que queda al otro lado del pasillo (lado estadio): también con reja */
+ rejaAlta(0,x0+.05,x1-.05,-D+.12)}                                /* y portón en la boca de ese hueco, como en la foto */
 function endStairs(e){const s=1,xa=e?L:-2.4,xb=e?L+2.4:0,fx=e?xb:xa,zb=CW+5.4;
  R(1,'slab',xa,xb,-.15,0,-CW,CW);R(1,'floorC',xa,xb,0,.012,-CW,CW);flight(xa+.06,xb-.06,s,zb);
  R(1,'blue',fx-.04,fx+.04,.95,1.03,-CW,CW);R(1,'blue',fx-.04,fx+.04,.5,.56,-CW,CW);col(1,fx-.1,fx+.1,-CW,CW);rail(1,xa,xb,-s*CW);
  [[xa+.08,-s*(CW+.05),0],[xb-.08,-s*(CW+.05),0],[xa+.08,s*(CW+3),-1.7],[xb-.08,s*(CW+3),-1.7]].forEach(p=>R(1,'blue',p[0]-.06,p[0]+.06,p[2],H,p[1]-.06,p[1]+.06));
  R(2,'roof',xa-.2,xb+.2,H,H+.1,-s*(CW+.1),s*(CW+3.2));R(2,'blue',xa-.2,xb+.2,H,H+.14,s*(CW+3.2)-.05,s*(CW+3.2)+.05);
- zones.push([xa+.3,xb-.3,s,zb]);for(const x of[xa,xb])col(0,x-.05,x+.05,s*CW,s*zb);col(0,xa,xb,s*CW-.05,s*CW+.05)}
+ zones.push([xa+.3,xb-.3,s,zb]);for(const x of[xa,xb])col(0,x-.05,x+.05,s*CW,s*zb);
+ reja(0,xa+.06,xb-.06,CW);                                        /* reja bajo la escalera, vista desde la salida */
+ const ox=e?xb-.04:xa+.04;                                        /* reja del costado exterior: sigue la pendiente */
+ for(let z=CW;z<zb-1.2;z+=.45){const top=Math.min(1.3,(zb-z)/5.4*3-.35);R(0,'navy',ox-.03,ox+.03,0,top,z-.03,z+.03);
+  for(const y of[.18,.55,.92,1.3])if(y<=top)R(0,'navy',ox-.025,ox+.025,y-.03,y+.03,z,z+.45)}}
 function deco(f){[3,20,26,37,43,58,64].forEach((x,i)=>{R(f,'white',x-.4,x+.4,1.15,1.8,-CW+.06,-CW+.075);R(f,['pbl','pye','pgr'][i%3],x-.35,x+.35,1.2,1.75,-CW+.075,-CW+.09)})}
 /* floor skeleton */
 function floor(f){
@@ -91,8 +121,9 @@ floor(0);floor(1);
 })();
 /* grupo por piso para lo que se dibuja con las coordenadas de antes del giro (señales, extintores, tachos) */
 const girado=g.map(grp=>{const q=new THREE.Group();q.position.x=L;q.rotation.y=Math.PI;grp.add(q);return q});
-/* solo hay escaleras en los dos extremos, ambas del lado de Gráficas (+z): se empieza abajo en ese lado */
+/* escaleras en los dos extremos y en los dos vanos de 6 m, todas del lado de Gráficas (+z): se empieza abajo en ese lado */
 endStairs(0);endStairs(1);
+bayStairs(32,38);bayStairs(49,55);
 sign(1,L+.07,1.9,-4,Math.PI/2);sign(1,-.07,1.9,-4,-Math.PI/2);
 rail(0,-2.4,0,-CW);rail(0,L,L+2.4,-CW);                                     /* rejas del 1.er piso, lado estadio */
 const q0=new THREE.Quaternion(),ub=new THREE.BoxGeometry(1,1,1),M4=new THREE.Matrix4();

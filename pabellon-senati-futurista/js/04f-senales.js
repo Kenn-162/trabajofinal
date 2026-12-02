@@ -20,6 +20,9 @@
   /* SALIDA con corredor y flecha: ang 0 = derecha, π = izquierda, -π/2 = de frente */
   const salida=(ang,txt='SALIDA')=>T('sal'+ang+txt,512,192,(c,w,h)=>{marco(c,w,h,VERDE);const izq=Math.abs(ang-Math.PI)<.1;
     corredor(c,izq?400:112,100,1.45,izq?-1:1);flecha(c,izq?96:416,96,1.15,ang);texto(c,txt,w/2+(izq?-4:4),98,76,190)});
+  /* letrero colgante como el de la foto del techo: fondo verde, flecha y SALIDA en blanco */
+  const colgante=T('colg2',384,128,(c,w,h)=>{c.fillStyle=VERDE;c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=5;c.strokeRect(6,6,w-12,h-12);
+    flecha(c,66,64,.85,-Math.PI/2,'#fff');texto(c,'SALIDA',240,68,88,236,'#fff')});
   const emergencia=T('emer',768,192,(c,w,h)=>{marco(c,w,h,VERDE);corredor(c,100,100,1.45,1);texto(c,'SALIDA DE EMERGENCIA',460,98,82,560)});
   const zonaSegura=T('zona',256,320,(c,w,h)=>{marco(c,w,h,VERDE);c.fillStyle='#fff';c.beginPath();c.arc(128,102,74,0,7);c.fill();texto(c,'S',128,108,126,120,VERDE);
     texto(c,'ZONA SEGURA',128,222,50,222);texto(c,'EN CASO DE SISMO',128,274,36,222)});
@@ -52,14 +55,11 @@
     const exits=[0,L];                       /* salidas: los dos extremos (en el 2.º piso, sus escaleras) */
     const cercana=x=>exits.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
 
-    /* 1 · letreros colgantes a lo largo del pasillo */
-    for(const x of[4.8,15.5,22,35,41.5,52,61]){
-      const sube=cercana(x)>x;
-      for(const mira of[-1,1]){                                  /* cara que ve quien camina hacia +x (mira=-1) o hacia -x */
-        const adelante=(mira<0)===sube;
-        pon(P_,adelante?salida(FRENTE):salida(Math.PI/2,'ATRÁS'),1.05,.394,x+mira*.016,2.4,0,mira*Math.PI/2)}
-      cubo(P_,carcasa,.025,.42,1.08,x,2.4,0);
-      for(const z of[-.42,.42])cubo(P_,varilla,.015,.2,.015,x,2.71,z);
+    /* 1 · letreros colgantes: pocos y pequeños, blancos con flecha y texto verde (como en la foto del 2.º piso) */
+    for(const x of[15.5,48]){
+      for(const mira of[-1,1])pon(P_,colgante,.78,.26,x+mira*.016,2.43,0,mira*Math.PI/2);
+      cubo(P_,carcasa,.025,.28,.8,x,2.43,0);
+      for(const z of[-.3,.3])cubo(P_,varilla,.012,.28,.012,x,2.71,z);
     }
     /* 2 · salida de emergencia en los dos extremos */
     pon(P_,emergencia,2,.5,.13,2.52,0,Math.PI/2);pon(P_,emergencia,2,.5,L-.13,2.52,0,-Math.PI/2);
@@ -75,8 +75,8 @@
     for(const x of[9.8,63.2])muro(nofumar,.34,.425,x,1.55,-1);
     for(const x of[1.5,42]){muro(alarma,.32,.4,x,1.95,1);cubo(P_,rojo,.2,.2,.07,x,1.35,CW-.095);
       pon(P_,pulsador,.17,.17,x,1.35,CW-.132,Math.PI)}
-    /* 4 · luces de emergencia y detectores de humo */
-    for(let x=5;x<L;x+=10){
+    /* 4 · luces de emergencia y detectores de humo: pocos (uno cada 20 m), como en la foto del techo */
+    for(let x=5;x<L;x+=20){
       cubo(P_,carcasa,.42,.16,.09,x+3.2,2.56,-CW+.11);for(const d of[-.12,.12])cubo(P_,foco,.1,.09,.02,x+3.2+d,2.56,-CW+.165);
       cubo(P_,carcasa,.18,.05,.18,x+1.2,H-.1,.55);cubo(P_,piloto,.03,.015,.03,x+1.2,H-.133,.55)}
     /* 5 · galones de evacuación en el centro del pasillo, apuntando a la salida más cercana.
@@ -86,13 +86,11 @@
     const cortes=exits.slice(1).map((b,i)=>(b+exits[i])/2);
     for(let x=3;x<L-1;x+=4){if(cortes.some(q=>Math.abs(q-x)<2))continue;
       const m=pon(P_,piso,1.1,.55,x,.022,0,0);m.rotation.set(-Math.PI/2,0,cercana(x)>x?0:Math.PI);m.material.color.setHex(0xffffff);m.material.transparent=true;m.material.depthWrite=false}
-    /* 6 · dentro de cada aula: salida sobre la puerta, zona segura, luz de emergencia y detector */
+    /* 6 · dentro de cada aula: solo salida sobre la puerta y zona segura (sin nada más colgado del techo) */
     for(const r of rooms.filter(r=>r.f===f)){const P_=g[f];               /* las aulas ya usan su posición girada */
       const z=r.s*(CW+.072),ry=r.s>0?0:Math.PI;
       pon(P_,salida(r.s*Math.sign(r.X(1)-r.X(0))>0?DER:IZQ),.8,.3,r.X(.85),2.4,z,ry);
       pon(P_,zonaSegura,.4,.5,r.X(1.85),1.65,z,ry);
-      cubo(P_,carcasa,.36,.14,.09,r.X(2.8),2.52,r.s*(CW+.11));for(const d of[-.1,.1])cubo(P_,foco,.08,.08,.02,r.X(2.8)+d,2.52,r.s*(CW+.165));
-      cubo(P_,carcasa,.18,.05,.18,r.X(2.7),H-.05,r.Z(3));cubo(P_,piloto,.03,.015,.03,r.X(2.7),H-.083,r.Z(3));
     }
   }
 
