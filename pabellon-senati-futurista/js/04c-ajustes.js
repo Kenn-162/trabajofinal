@@ -35,16 +35,14 @@ ok('Calle Artes Gráficas / pabellón',()=>{
   const gG=scene.children.find(o=>o.isGroup&&near(o.position.x,-34)&&near(o.position.y,0)&&near(o.position.z,8));
   if(!gG)throw new Error('no se halló Artes Gráficas');
   const en=(...a)=>todos.filter(o=>esCaja(o,...a)).find(o=>{let p=o;while(p&&p!==gG)p=p.parent;return p===gG});
-  /* Artes Gráficas pierde 4 m de fondo por el lado norte: queda en z 38…58 (antes 34…58) */
+  /* Artes Gráficas pierde 7 m de fondo por el lado norte: queda en z 41…58 (antes 34…58). Así la calle entre el pabellón y Gráficas
+     queda ancha (calzada de concreto + bordillo naranja + franja de césped, como en las fotos). El grupo está corrido 8 m en z. */
   const A=en(114,14.6,24,-31,7.3,38),B=en(115.2,.65,25.2,-31,14.925,38),C=en(114.8,.5,.4,-31,.35,25.4);
-  if(A)remodelar(A,114,14.6,20,-31,7.3,40);if(B)remodelar(B,115.2,.65,21.2,-31,14.925,40);if(C)remodelar(C,114.8,.5,.4,-31,.35,29.4);
-  quitarObst(-122,-8,34,58);obst(-122,-8,38,58);
+  if(A)remodelar(A,114,14.6,17,-31,7.3,41.5);if(B)remodelar(B,115.2,.65,18.2,-31,14.925,41.5);if(C)remodelar(C,114.8,.5,.4,-31,.35,32.4);
+  quitarObst(-122,-8,34,58);obst(-122,-8,41,58);
   [[-3,34],[-100,44],[-120,30]].forEach(a=>quitarArbol(a[0],a[1]));                  /* árboles que quedan sobre la calle o dentro del edificio */
-  const ZA=31.2,ZB=37.2,ZM=(ZA+ZB)/2;
-  asphalt(-123,-9,ZA,ZB,12);                                                        /* calle E-O: de la pista oeste a la calzada */
-  box(0xd6d9db,-123,-9,0,.07,ZA-.8,ZA);box(0xd6d9db,-123,-9,0,.07,ZB,ZB+.8);        /* veredas a cada lado */
-  lineY(-123,-9,ZA+1.1,0xe3b93c,.8,.28);lineY(-123,-9,ZB-1.1,0xe3b93c,.8,.28);
-  for(let x=-121;x<-10;x+=8)lineY(x,x+4,ZM,0xe8e9e6,.75,.2);
+  const ZA=33,ZB=38;                                                                /* bordes de la calle: bordillo del pabellón y bordillo del césped de Gráficas */
+  /* la calle E-O (pabellón / Gráficas) ya no lleva asfalto ni veredas aquí: el pavimento de concreto, los bordillos y el césped se hacen en 04h-veredas.js */
   /* la calzada de ingreso se prolonga al sur hasta empalmar con la pista sur */
   asphalt(-9,9,8,60,9);
   lineX(-8.3,6.5,ZA,0xe3b93c,.9,.3);lineX(-8.3,ZB,60,0xe3b93c,.9,.3);lineX(8.3,6.5,60,0xe3b93c,.9,.3);
